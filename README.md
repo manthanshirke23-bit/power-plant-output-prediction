@@ -1,115 +1,185 @@
-# ⚡ MLP Regressor for Power Plant Output Prediction
+# ⚡ Power Plant Output Prediction
 
-**Case Study No. 113** · Module IX – Neural Networks & Model Deployment Basics · CO5
+### Machine Learning-Based Electrical Power Generation Prediction
 
-A neural network (Scikit-Learn `MLPRegressor`) and a Linear Regression baseline that predict a power plant's net electrical output (MW) from four ambient conditions, served through a Streamlit app that shows both predictions side by side.
+<p align="center">
 
-> The dataset is **synthetic** and was generated for teaching. It is not real plant data, and the models are not meant for operational use.
+  **🚀 LIVE STREAMLIT APPLICATION**
+
+  [🌐 OPEN POWER PLANT PREDICTION APP](https://power-plant-output-prediction-8c6v9hpmogxwn6w8qvjkkuj.streamlit.app/)
+
+  **📂 GITHUB REPOSITORY**
+
+  [View Source Code on GitHub](https://github.com/manthanshirke23-bit/power-plant-output-prediction)
+
+</p>
 
 ---
 
-## Problem Statement
-A power plant wants to estimate net electrical output from four environmental operating parameters: ambient temperature, exhaust vacuum, ambient pressure and relative humidity. Build an MLP regression model, compare it with Linear Regression, and deploy a Streamlit app displaying both predictions.
+## 📌 Project Overview
 
-## Objectives
-- Generate ~800 reproducible synthetic operating records
-- Scale inputs with `StandardScaler` (fitted on training data only)
-- Train an `MLPRegressor` with a justified hidden-layer configuration, and a `LinearRegression` baseline
-- Compare both with MAE, MSE, RMSE and R²
-- Save the scaler and both models with Joblib
-- Build a Streamlit app with four sliders, `st.cache_resource` model loading and `st.columns` side-by-side output
+The **Power Plant Output Prediction System** is a Machine Learning project designed to predict electrical power generation based on environmental operating conditions.
 
-## Technologies Used
-Python 3.11+, NumPy, Pandas, Matplotlib, Seaborn, Scikit-Learn (`MLPRegressor`, `LinearRegression`, `StandardScaler`), Joblib, Streamlit, Jupyter Notebook
+The project uses an Artificial Neural Network-based **MLP Regressor** and compares its performance with **Linear Regression**.
 
-## Project Structure
-```
+An interactive Streamlit dashboard allows users to enter operating parameters and receive real-time power output predictions.
+
+## 🎯 Objectives
+
+- Predict electrical power output using Machine Learning.
+- Understand the relationship between environmental conditions and power generation.
+- Implement an MLP Regressor model.
+- Compare MLP Regressor with Linear Regression.
+- Apply feature scaling to improve model performance.
+- Deploy the trained models using Streamlit.
+
+## 🧠 Machine Learning Algorithms
+
+**1. MLP Regressor (Multi-Layer Perceptron)**
+
+A neural network-based regression algorithm capable of learning complex, non-linear relationships between input features and power output.
+
+**2. Linear Regression**
+
+A supervised learning algorithm used as a baseline model to predict continuous numerical values.
+
+## 📊 Dataset Information
+
+The project uses a synthetic power plant operating dataset containing approximately 800 records.
+
+### Input Features
+
+| Feature | Description |
+|---|---|
+| Ambient Temperature | Environmental temperature (°C) |
+| Exhaust Vacuum | Exhaust vacuum (cm Hg) |
+| Ambient Pressure | Atmospheric pressure (mbar) |
+| Relative Humidity | Environmental humidity (%) |
+
+**Target Variable:** Electrical Power Output (MW)
+
+## ⚙️ Technologies Used
+
+- Python
+- NumPy
+- Pandas
+- Matplotlib
+- Seaborn
+- Scikit-learn
+- Joblib
+- Streamlit
+- Jupyter Notebook
+
+## ✨ Application Features
+
+- Interactive input sliders for four operating parameters.
+- Real-time power output prediction.
+- MLP Regressor prediction.
+- Linear Regression prediction.
+- Model performance comparison.
+- Evaluation using R², RMSE and MAE.
+- Interactive web-based dashboard.
+
+## 📈 Model Evaluation
+
+Both models are evaluated using:
+
+- **R² Score:** Measures how well the model explains variations in the target variable.
+- **RMSE:** Measures the average prediction error, penalizing larger errors.
+- **MAE:** Measures the average absolute prediction error.
+
+The application displays the model comparison using the test dataset.
+
+## 📁 Project Structure
+
+```text
 power-plant-output-prediction/
 │
+├── app.py
+├── README.md
+├── requirements.txt
+├── report.md
+├── VIVA_PREPARATION.md
+│
 ├── data/
-│   └── power_plant_data.csv          # 800 synthetic records
+│   └── power_plant_data.csv
 │
 ├── models/
-│   ├── scaler.pkl                    # StandardScaler fitted on training data
-│   ├── mlp_model.pkl                 # MLP Regressor (64, 32)
-│   ├── linear_model.pkl              # Linear Regression baseline
-│   └── metrics.csv                   # measured test-set metrics (read by the app)
+│   ├── mlp_model.pkl
+│   ├── linear_model.pkl
+│   ├── scaler.pkl
+│   └── metrics.csv
 │
-├── notebooks/
-│   └── power_plant_prediction.ipynb  # full pipeline: data → EDA → training → evaluation → saving
-│
-├── app.py                            # Streamlit application
-├── requirements.txt
-├── README.md
-├── report.md                         # short project report
-└── VIVA_PREPARATION.md               # viva Q&A, presentation script, code walkthrough
+└── notebooks/
+    └── power_plant_prediction.ipynb
 ```
 
-## Dataset Description
-| Column | Unit | Range | Notes |
-|---|---|---|---|
-| Temperature | °C | 2 – 37 | Ambient temperature |
-| Vacuum | cm Hg | 25 – 81 | Exhaust vacuum; rises with temperature |
-| Pressure | mbar | 992 – 1033 | Ambient pressure; falls slightly with temperature |
-| Humidity | % | 25 – 100 | Relative humidity; falls with temperature |
-| Power_Output | MW | 390 – 462 | Target |
+## 💻 Installation and Local Execution
 
-Output is generated from a formula with linear effects, squared terms for temperature and vacuum, a humidity × temperature interaction, and Gaussian noise (σ = 2.5 MW). Seed = 42. No missing values, no duplicates.
+**Step 1: Clone the repository**
 
-## ML Algorithms Used
-- **Linear Regression**: weighted sum of the inputs; the baseline.
-- **MLP Regressor**: 2 hidden layers (64 → 32 neurons), ReLU, Adam, `learning_rate_init=0.001`, `alpha=0.001`, early stopping. The target is also standardised during training (via `TransformedTargetRegressor`) so the network converges quickly; predictions come back in MW. The architecture was chosen from five candidates using a validation split carved from the training data. The test set was not used for selection.
-
-## Evaluation Metrics (test set, 160 records)
-| Model | MAE (MW) | MSE (MW²) | RMSE (MW) | R² |
-|---|---|---|---|---|
-| Linear Regression | 7.4891 | 77.7020 | 8.8149 | 0.7386 |
-| **MLP Regressor (64, 32)** | **2.2251** | **7.8818** | **2.8075** | **0.9735** |
-
-The MLP cuts RMSE by 68.2 %. Its RMSE (2.81 MW) is close to the 2.5 MW noise built into the data, so very little learnable error is left.
-
-## Installation
 ```bash
-# 1. Create a virtual environment (from the project root)
-python -m venv venv
+git clone https://github.com/manthanshirke23-bit/power-plant-output-prediction.git
+```
 
-# 2. Activate it
-venv\Scripts\activate            # Windows
-source venv/bin/activate         # macOS / Linux
+**Step 2: Navigate to the project directory**
 
-# 3. Install dependencies
+```bash
+cd power-plant-output-prediction
+```
+
+**Step 3: Create a virtual environment**
+
+```bash
+python3 -m venv venv
+```
+
+**Step 4: Activate the environment**
+
+Mac/Linux:
+
+```bash
+source venv/bin/activate
+```
+
+**Step 5: Install dependencies**
+
+```bash
 pip install -r requirements.txt
 ```
 
-## How to Train the Models
-The trained models are already included in `models/`. To regenerate the dataset and models from scratch:
+**Step 6: Run the Streamlit application**
 
-```bash
-# Option A: open and run interactively
-jupyter notebook notebooks/power_plant_prediction.ipynb
-#   then Kernel → Restart & Run All
-
-# Option B: run the whole notebook from the terminal
-jupyter nbconvert --to notebook --execute --inplace notebooks/power_plant_prediction.ipynb
-```
-Both write `data/power_plant_data.csv` and the four files in `models/`.
-
-## How to Launch the Streamlit App
-From the project root:
 ```bash
 streamlit run app.py
 ```
-It opens at http://localhost:8501.
 
-## Expected Application Output
-- Title **POWER PLANT OUTPUT PREDICTION SYSTEM** with subtitle *AI-Based Electrical Power Generation Estimator*
-- Four sliders in the sidebar and a **⚡ Predict Output** button
-- An input summary row
-- After clicking Predict, two cards side by side: **Neural Network (MLP Regressor)** on the left and **Linear Regression** on the right, each in MW, plus the difference between them
-- A model comparison section showing the measured test metrics
-- A clear error message if the model files are missing
+The application will open in your browser at:
 
-Example: Temperature 30 °C, Vacuum 65 cm Hg, Pressure 1013 mbar, Humidity 70 % → MLP **419.82 MW**, Linear **422.50 MW**.
+`http://localhost:8501`
 
-## Conclusion
-On data with curved relationships and interactions, the MLP clearly beats Linear Regression (R² 0.9735 vs 0.7386). Linear Regression's residuals show a systematic arch, while the MLP's residuals look like random noise. Feature scaling was essential for the MLP to train properly. The next step would be training on real plant data, such as the UCI Combined Cycle Power Plant dataset.
+## ☁️ Deployment
+
+The application is deployed using **Streamlit Community Cloud** and connected to the GitHub repository.
+
+🌐 **Live Application:**
+
+https://power-plant-output-prediction-8c6v9hpmogxwn6w8qvjkkuj.streamlit.app/
+
+## 👨‍💻 Project Information
+
+**Project Title:** Power Plant Output Prediction
+
+**Domain:** Machine Learning
+
+**Model Type:** Supervised Learning – Regression
+
+**Deployment Platform:** Streamlit Community Cloud
+
+**Programming Language:** Python
+
+---
+
+⭐ If you find this project useful, consider giving the repository a star!
+
+**Developed as a Machine Learning academic project.**
