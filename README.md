@@ -6,7 +6,7 @@
 
   **🚀 LIVE STREAMLIT APPLICATION**
 
-  [🌐 OPEN POWER PLANT PREDICTION APP](https://power-plant-output-prediction-8c6v9hpmogxwn6w8qvjkkuj.streamlit.app/)
+  [🌐 OPEN POWER PLANT PREDICTION APP](https://power-plant-output-prediction-8c6v9hpmogxwn6w8qvjkuj.streamlit.app/)
 
   **📂 GITHUB REPOSITORY**
 
